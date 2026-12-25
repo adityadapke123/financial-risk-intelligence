@@ -2,7 +2,9 @@
 ### Transaction Monitoring & Fraud Analytics
 
 End-to-end financial risk analytics project covering 6.36 million simulated transactions using Excel, MySQL and Power BI.
+## Power BI Dashboard
 
+![Financial Risk Intelligence Dashboard](Financial%20Risk%20Intelligence%20Dashboard.png)
 ## Business Objective
 Identify high-risk transactions, analyze fraud patterns and evaluate existing fraud monitoring controls.
 

@@ -1,8 +1,12 @@
+-- Project: Financial Risk Intelligence
+-- Author: Aditya Laxman
+-- Objective: Analyze transaction patterns and fraud risk.
+
 SELECT COUNT(*) 
 FROM fintech_risk.transactions_full;
 
 LOAD DATA LOCAL INFILE
-'C:/Users/adity/Downloads/project new dataset risk intellingence/PS_20174392719_1491204439457_log.csv'
+'YOUR_DATASET_PATH/PS_20174392719_1491204439457_log.csv'
 INTO TABLE fintech_risk.transactions_full
 FIELDS TERMINATED BY ','
 OPTIONALLY ENCLOSED BY '"'

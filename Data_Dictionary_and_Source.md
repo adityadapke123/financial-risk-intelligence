@@ -1,35 +1,64 @@
-# Financial Transaction Controls & Risk Intelligence
+# Data Dictionary & Dataset Source
 
 ## Dataset Overview
-Dataset: PaySim
-Source: https://www.kaggle.com/datasets/ealaxi/paysim1
-File: PS_20174392719_1491204439457_log.csv
-File size: Approximately 470 MB
-Expected transactions: 6,362,620
-Columns: 11
-Data type: Simulated financial transactions
 
-## Business Objective
-Analyse transaction activity, fraud patterns and existing fraud-flagging controls.
+| Attribute | Details |
+|---|---|
+| Dataset | PaySim |
+| Total Transactions | 6,362,620 |
+| Number of Columns | 11 |
+| Data Format | CSV |
+| Data Type | Simulated financial transactions |
+| Source | [Kaggle - PaySim](https://www.kaggle.com/datasets/ealaxi/paysim1) |
 
 ## Data Dictionary
-step: Simulated transaction hour
-type: Transaction type
-amount: Transaction amount
-nameOrig: Sender account ID
-oldbalanceOrg: Sender balance before transaction
-newbalanceOrig: Sender balance after transaction
-nameDest: Receiver account ID
-oldbalanceDest: Receiver balance before transaction
-newbalanceDest: Receiver balance after transaction
-isFraud: Fraud label (1 = fraud, 0 = non-fraud)
-isFlaggedFraud: Existing fraud flag (1 = flagged, 0 = not flagged)
 
-## Limitations
-The dataset is simulated, not actual bank records. It does not establish actual financial losses. Balance fields may contain simulation artifacts. The complete dataset exceeds the Excel worksheet row limit.
+| Column | Description |
+|---|---|
+| step | Simulated transaction hour |
+| type | Transaction category |
+| amount | Transaction amount |
+| nameOrig | Sender account identifier |
+| oldbalanceOrg | Sender balance before transaction |
+| newbalanceOrig | Sender balance after transaction |
+| nameDest | Recipient account identifier |
+| oldbalanceDest | Recipient balance before transaction |
+| newbalanceDest | Recipient balance after transaction |
+| isFraud | Actual fraud label: 1 = Fraud, 0 = Non-fraud |
+| isFlaggedFraud | Existing simulated fraud flag: 1 = Flagged, 0 = Not flagged |
 
-## Tools
-Excel, MySQL and Power BI.
+## Transaction Categories
 
-## Initial Verification
-CSV downloaded and extracted. Column names and sample records inspected. Full data-quality assessment pending.
+- CASH_IN
+- CASH_OUT
+- DEBIT
+- PAYMENT
+- TRANSFER
+
+## Data Quality Checks
+
+The SQL analysis includes checks for:
+
+- Missing values across dataset columns
+- Negative transaction amounts
+- Invalid simulation steps
+- Invalid fraud indicators
+- Invalid transaction categories
+- Total transaction count
+
+## Analysis Scope
+
+- Excel: 100,000 transaction records
+- MySQL: Full dataset
+- Power BI: Full dataset
+
+## Dataset Limitations
+
+- The dataset is synthetic and does not contain actual banking records.
+- Transaction values do not represent verified real-world financial losses.
+- Account balance fields may contain simulation artifacts.
+- Fraud detection performance refers only to the existing flag in the dataset.
+
+## Author
+
+Aditya Laxman
